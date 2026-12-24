@@ -1,4 +1,4 @@
-using Almostengr.Common.Common.DomainServices.Results;
+using Almostengr.Common.DomainServices.Results;
 
 namespace Almostengr.Common.UnitTests;
 
