@@ -1,9 +1,9 @@
-using Almostengr.Common.Common.Domain;
-using Almostengr.Common.Common.DomainServices.Interfaces;
-using Almostengr.Common.Common.DomainServices.Resources;
+using Almostengr.Common.Domain;
+using Almostengr.Common.DomainServices.Interfaces;
+using Almostengr.Common.DomainServices.Resources;
 using Microsoft.EntityFrameworkCore;
 
-namespace Almostengr.Common.Common.DomainServices;
+namespace Almostengr.Common.DomainServices;
 
 public class LookupService<TEntity, TResource> : QueryService<TEntity, TResource>, ILookupService<TEntity, TResource>
     where TEntity : LookupEntity<TEntity>

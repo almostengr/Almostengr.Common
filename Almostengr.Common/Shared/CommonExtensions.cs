@@ -1,12 +1,12 @@
 using System.ComponentModel;
 using System.Reflection;
-using Almostengr.Common.Common.DomainServices;
-using Almostengr.Common.Common.DomainServices.Interfaces;
+using Almostengr.Common.DomainServices;
+using Almostengr.Common.DomainServices.Interfaces;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-namespace Almostengr.Common.Common.Shared;
+namespace Almostengr.Common.Shared;
 
 public static class CommonExtensions
 {

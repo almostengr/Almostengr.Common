@@ -1,6 +1,6 @@
-using Almostengr.Common.Common.DomainServices.Results;
+using Almostengr.Common.DomainServices.Results;
 
-namespace Almostengr.Common.Email.DomainServices;
+namespace Almostengr.EmailNotifications.DomainServices.Interfaces;
 
 public interface ISendEmailService
 {

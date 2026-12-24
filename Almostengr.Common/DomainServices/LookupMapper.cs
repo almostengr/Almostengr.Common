@@ -1,10 +1,10 @@
-using Almostengr.Common.Common.Domain;
-using Almostengr.Common.Common.DomainServices.Interfaces;
-using Almostengr.Common.Common.DomainServices.Resources;
+using Almostengr.Common.Domain;
+using Almostengr.Common.DomainServices.Interfaces;
+using Almostengr.Common.DomainServices.Resources;
 
-namespace Almostengr.Common.Common.DomainServices;
+namespace Almostengr.Common.DomainServices;
 
-public abstract class LookupMapper<TEntity> : ILookupMapper<TEntity, LookupResource> 
+public abstract class LookupMapper<TEntity> : ILookupMapper<TEntity, LookupResource>
     where TEntity : LookupEntity<TEntity>
 {
     public LookupResource ToResource(TEntity entity)

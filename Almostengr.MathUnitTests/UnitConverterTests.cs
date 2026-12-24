@@ -1,6 +1,6 @@
-using Almostengr.Common.Common.Shared;
+using Almostengr.Math.Shared;
 
-namespace Almostengr.Common.UnitTests.Extensions;
+namespace Almostengr.MathUnitTests;
 
 public class UnitConverterTests
 {

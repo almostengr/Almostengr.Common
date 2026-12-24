@@ -2,7 +2,7 @@
 using System.Text;
 using System.Text.Json;
 
-namespace Almostengr.Common.Common.Infrastructure;
+namespace Almostengr.Common.Infrastructure;
 
 public static class HttpClientExtensions
 {

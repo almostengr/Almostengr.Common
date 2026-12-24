@@ -1,10 +1,11 @@
-using Almostengr.Common.Email.DomainServices;
+using Almostengr.EmailNotifications.DomainServices;
+using Almostengr.EmailNotifications.DomainServices.Interfaces;
 using MailKit.Net.Imap;
 using MailKit.Net.Smtp;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Almostengr.Common.Email.Shared;
+namespace Almostengr.EmailNotifications.Shared;
 
 public static class EmailExtensions
 {

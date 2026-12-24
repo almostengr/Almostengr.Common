@@ -1,4 +1,4 @@
-namespace Almostengr.Common.Genders.Domain;
+namespace Almostengr.Demographics.Domain;
 
 public enum GenderOption
 {

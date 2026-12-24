@@ -1,9 +1,9 @@
-using Almostengr.Common.Common.DomainServices.Interfaces;
-using Almostengr.Common.Common.DomainServices.Resources;
+using Almostengr.Common.DomainServices.Interfaces;
+using Almostengr.Common.DomainServices.Resources;
 using Almostengr.Common.DomainServices.Results;
 using Microsoft.Extensions.Logging;
 
-namespace Almostengr.Common.Common.DomainServices;
+namespace Almostengr.Common.DomainServices;
 
 public abstract class CommandService<TResource, TService> : ICommandService<TResource>
     where TService : class

@@ -1,8 +1,8 @@
-using Almostengr.Common.ApiKeys.DomainServices;
-using Almostengr.Common.ApiKeys.DomainServices.Interfaces;
+using Almostengr.ApiKeys.DomainServices;
+using Almostengr.ApiKeys.DomainServices.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Almostengr.Common.ApiKeys.Shared;
+namespace Almostengr.ApiKeys.Shared;
 
 public static class ApiKeyExtensions
 {

@@ -1,4 +1,4 @@
-namespace Almostengr.Common.Common.Shared;
+namespace Almostengr.Math.Shared;
 
 public static class TemperatureExtensions
 {

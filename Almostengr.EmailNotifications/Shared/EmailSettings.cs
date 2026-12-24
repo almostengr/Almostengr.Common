@@ -1,4 +1,4 @@
-namespace Almostengr.Common.Email.Shared;
+namespace Almostengr.EmailNotifications.Shared;
 
 public class EmailSettings
 {
@@ -6,5 +6,5 @@ public class EmailSettings
     public string UserName { get; init; } = string.Empty;
     public string Password { get; init; } = string.Empty;
     public int PortNumber { get; init; } = 557;
-    public bool UseSsl { get; init; } = true; 
+    public bool UseSsl { get; init; } = true;
 }

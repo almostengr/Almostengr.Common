@@ -1,4 +1,4 @@
-namespace Almostengr.Common.Common.DomainServices.Resources;
+namespace Almostengr.Common.DomainServices.Resources;
 
 public abstract class Resource
 {

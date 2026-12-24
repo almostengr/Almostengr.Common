@@ -1,6 +1,6 @@
-using Almostengr.Common.Common.DomainServices.Resources;
+using Almostengr.Common.DomainServices.Resources;
 
-namespace Almostengr.Common.ApiKeys.DomainServices;
+namespace Almostengr.ApiKeys.DomainServices.Resources;
 
 public sealed class ApiKeyResource : Resource
 {

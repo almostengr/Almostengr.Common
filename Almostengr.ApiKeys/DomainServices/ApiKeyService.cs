@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Almostengr.Common.ApiKeys.DomainServices;
+namespace Almostengr.ApiKeys.DomainServices;
 
 public abstract class ApiKeyService
 {

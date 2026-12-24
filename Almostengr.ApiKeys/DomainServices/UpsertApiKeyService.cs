@@ -1,11 +1,12 @@
 using System.Security.Cryptography;
-using Almostengr.Common.ApiKeys.Domain;
-using Almostengr.Common.ApiKeys.DomainServices.Interfaces;
-using Almostengr.Common.Common.DomainServices.Results;
+using Almostengr.ApiKeys.Domain;
+using Almostengr.ApiKeys.DomainServices.Interfaces;
+using Almostengr.ApiKeys.DomainServices.Resources;
+using Almostengr.Common.DomainServices.Results;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
-namespace Almostengr.Common.ApiKeys.DomainServices;
+namespace Almostengr.ApiKeys.DomainServices;
 
 public sealed class UpsertApiKeyService : ApiKeyService, IUpsertApiKeyService
 {

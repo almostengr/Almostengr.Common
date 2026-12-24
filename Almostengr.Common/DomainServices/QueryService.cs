@@ -1,12 +1,12 @@
-using Almostengr.Common.Common.Domain;
-using Almostengr.Common.Common.DomainServices.Interfaces;
-using Almostengr.Common.Common.DomainServices.Resources;
+using Almostengr.Common.Domain;
+using Almostengr.Common.DomainServices.Interfaces;
+using Almostengr.Common.DomainServices.Resources;
 using Microsoft.EntityFrameworkCore;
 
-namespace Almostengr.Common.Common.DomainServices;
+namespace Almostengr.Common.DomainServices;
 
 public class QueryService<TEntity, TResource> : IQueryService<TEntity, TResource>
-    where TEntity : Entity 
+    where TEntity : Entity
     where TResource : Resource
 {
     protected readonly IMapper<TEntity, TResource> _mapper;

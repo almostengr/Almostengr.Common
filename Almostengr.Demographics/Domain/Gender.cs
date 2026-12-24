@@ -1,16 +1,16 @@
-using Almostengr.Common.Common.Domain;
-using Almostengr.Common.Common.DomainServices.Results;
+using Almostengr.Common.Domain;
+using Almostengr.Common.DomainServices.Results;
 
-namespace Almostengr.Common.Genders.Domain;
+namespace Almostengr.Demographics.Domain;
 
 public class Gender : LookupEntity<Gender>
 {
-    private Gender(Guid publicId, string createdBy) : base(publicId, createdBy)
+    private Gender(Guid publicId, Guid createdBy) : base(publicId, createdBy)
     {
     }
 
     public override Result<Gender> Create(
-        Guid publicId, string shortDescription, bool isActive, string createdBy, int sortOrder = 1, string fullDescription = null)
+        Guid publicId, string shortDescription, bool isActive, Guid createdBy, int sortOrder = 1, string fullDescription = null)
     {
         Gender gender = new(publicId, createdBy);
         return gender.Update(shortDescription, isActive, createdBy, sortOrder, fullDescription);

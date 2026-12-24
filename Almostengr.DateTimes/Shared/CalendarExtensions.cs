@@ -1,4 +1,4 @@
-namespace Almostengr.Common.Common.Shared;
+namespace Almostengr.DateTimes.Shared;
 
 public static class CalendarExtensions
 {

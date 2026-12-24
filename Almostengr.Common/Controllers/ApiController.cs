@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace Almostengr.Common.Common.Shared;
+namespace Almostengr.Common.Controllers;
 
 [ApiController]
 public abstract class ApiController : Controller

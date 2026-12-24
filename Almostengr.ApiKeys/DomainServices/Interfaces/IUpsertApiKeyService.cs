@@ -1,5 +1,6 @@
-using Almostengr.Common.Common.DomainServices.Interfaces;
+using Almostengr.ApiKeys.DomainServices.Resources;
+using Almostengr.Common.DomainServices.Interfaces;
 
-namespace Almostengr.Common.ApiKeys.DomainServices.Interfaces;
+namespace Almostengr.ApiKeys.DomainServices.Interfaces;
 
 public interface IUpsertApiKeyService : ICommandService<ApiKeyResource>;

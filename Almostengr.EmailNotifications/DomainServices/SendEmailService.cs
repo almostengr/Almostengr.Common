@@ -1,11 +1,12 @@
-using Almostengr.Common.Common.DomainServices.Results;
-using Almostengr.Common.Email.Shared;
+using Almostengr.Common.DomainServices.Results;
+using Almostengr.EmailNotifications.DomainServices.Interfaces;
+using Almostengr.EmailNotifications.Shared;
 using MailKit.Net.Smtp;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using MimeKit;
 
-namespace Almostengr.Common.Email.DomainServices;
+namespace Almostengr.EmailNotifications.DomainServices;
 
 public class SendEmailService : ISendEmailService
 {

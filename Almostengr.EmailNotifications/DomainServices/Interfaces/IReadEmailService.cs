@@ -1,7 +1,7 @@
-using Almostengr.Common.Common.DomainServices.Results;
+using Almostengr.Common.DomainServices.Results;
 using MimeKit;
 
-namespace Almostengr.Common.Email.DomainServices;
+namespace Almostengr.EmailNotifications.DomainServices.Interfaces;
 
 public interface IReadEmailService
 {

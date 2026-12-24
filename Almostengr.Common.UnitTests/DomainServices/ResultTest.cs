@@ -1,6 +1,6 @@
 using Almostengr.Common.DomainServices.Results;
 
-namespace Almostengr.Common.UnitTests;
+namespace Almostengr.Common.DomainServices;
 
 public class ResultTest
 {

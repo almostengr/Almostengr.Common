@@ -1,4 +1,4 @@
-namespace Almostengr.Common.Common.Shared;
+namespace Almostengr.Common.Shared;
 
 public static class AeConstants
 {

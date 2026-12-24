@@ -1,7 +1,7 @@
-using Almostengr.Common.Common.Domain;
-using Almostengr.Common.Common.DomainServices.Results;
+using Almostengr.Common.Domain;
+using Almostengr.Common.DomainServices.Results;
 
-namespace Almostengr.Common.Geographies.Domain;
+namespace Almostengr.Geographies.Domain;
 
 public class StateProvince : LookupEntity<StateProvince>
 {

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Almostengr.Common.Common.Domain;
+namespace Almostengr.Common.Domain;
 
 public abstract class Entity
 {

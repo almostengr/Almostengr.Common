@@ -1,8 +1,8 @@
-using Almostengr.Common.ApiKeys.Domain;
-using Almostengr.Common.ApiKeys.DomainServices.Interfaces;
+using Almostengr.ApiKeys.Domain;
+using Almostengr.ApiKeys.DomainServices.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace Almostengr.Common.ApiKeys.DomainServices;
+namespace Almostengr.ApiKeys.DomainServices;
 
 public class QueryApiKeyService : ApiKeyService, IQueryApiKeyService
 {
@@ -21,7 +21,7 @@ public class QueryApiKeyService : ApiKeyService, IQueryApiKeyService
         return exists;
     }
 
-    public async Task<int> GetUserIdAsync(string apiKey)
+    public async Task<Guid> GetUserIdAsync(string apiKey)
     {
         var userId = await _dbSet
             .Where(a => a.KeyHash == ToApiKeyHash(apiKey))

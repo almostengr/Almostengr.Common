@@ -1,4 +1,4 @@
-namespace Almostengr.Common.Email.Shared;
+namespace Almostengr.EmailNotifications.Shared;
 
 public static class EmailConstants
 {

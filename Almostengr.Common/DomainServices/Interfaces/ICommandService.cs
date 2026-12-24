@@ -1,7 +1,7 @@
-using Almostengr.Common.Common.DomainServices.Resources;
+using Almostengr.Common.DomainServices.Resources;
 using Almostengr.Common.DomainServices.Results;
 
-namespace Almostengr.Common.Common.DomainServices.Interfaces;
+namespace Almostengr.Common.DomainServices.Interfaces;
 
 public interface ICommandService<TResource> where TResource : Resource
 {

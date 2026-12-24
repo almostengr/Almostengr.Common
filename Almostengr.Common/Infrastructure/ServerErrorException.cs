@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Almostengr.Common.Common.Infrastructure;
+namespace Almostengr.Common.Infrastructure;
 
 public sealed class ServerErrorException : Exception
 {

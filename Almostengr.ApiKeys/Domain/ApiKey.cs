@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
-using Almostengr.Common.Common.Domain;
-using Almostengr.Common.Common.DomainServices.Results;
+using Almostengr.Common.Domain;
+using Almostengr.Common.DomainServices.Results;
 
-namespace Almostengr.Common.ApiKeys.Domain;
+namespace Almostengr.ApiKeys.Domain;
 
 public class ApiKey : Entity
 {
@@ -21,7 +21,7 @@ public class ApiKey : Entity
     [Required]
     public string KeyHash { get; private set; }
 
-    public static Result<ApiKey> Create(Guid userId, string hashedKey, string createdBy)
+    public static Result<ApiKey> Create(Guid userId, string hashedKey, Guid createdBy)
     {
         if (userId == Guid.Empty)
         {

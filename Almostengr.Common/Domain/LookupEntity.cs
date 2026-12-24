@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
-using Almostengr.Common.Common.Shared;
 using Almostengr.Common.DomainServices.Results;
+using Almostengr.Common.Shared;
 
-namespace Almostengr.Common.Common.Domain;
+namespace Almostengr.Common.Domain;
 
 public abstract class LookupEntity<T> : Entity where T : LookupEntity<T>
 {
