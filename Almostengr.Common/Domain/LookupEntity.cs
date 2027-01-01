@@ -12,10 +12,10 @@ public class LookupEntity<T> : Entity where T : LookupEntity<T>, new()
     {
     }
 
-    [Required, StringLength(AeConstants.ShortLength)]
+    [Required, StringLength(CommonConstants.ShortLength)]
     public string ShortDescription { get; protected set; }
 
-    [StringLength(AeConstants.LongLength)]
+    [StringLength(CommonConstants.LongLength)]
     public string FullDescription { get; protected set; }
 
     public bool IsActive { get; protected set; }

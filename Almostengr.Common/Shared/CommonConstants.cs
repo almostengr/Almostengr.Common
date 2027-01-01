@@ -1,6 +1,6 @@
 namespace Almostengr.Common.Shared;
 
-public static class AeConstants
+public static class CommonConstants
 {
     public const int ShortLength = 100;
     public const int MediumLength = 500;

@@ -10,7 +10,7 @@ public abstract class Entity
     {
         if (createdBy == Guid.Empty)
         {
-            throw new ArgumentNullException(nameof(createdBy), "Created by is required.");
+            throw new ArgumentNullException(nameof(createdBy), "Created By is required.");
         }
 
         PublicId = publicId == Guid.Empty ? Guid.NewGuid() : publicId;
@@ -32,7 +32,7 @@ public abstract class Entity
     {
         if (modifiedBy == Guid.Empty)
         {
-            throw new ArgumentNullException(nameof(modifiedBy), "Modified by is required.");
+            throw new ArgumentNullException(nameof(modifiedBy), "Modified By is required.");
         }
 
         ModifiedDate = DateTimeOffset.UtcNow;

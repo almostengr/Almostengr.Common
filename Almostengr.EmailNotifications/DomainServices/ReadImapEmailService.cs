@@ -25,14 +25,15 @@ public class ReadImapEmailService : IReadEmailService
         _logger = logger;
 
         _client = imapClient;
-        _client.Connect(_emailSettings.Hostname, _emailSettings.PortNumber, _emailSettings.UseSsl);
-        _client.Authenticate(_emailSettings.UserName, _emailSettings.Password);
     }
 
-    public async Task<Result<List<MimeMessage>>> ReadAllAsync(string folderName = "INBOX")
+    public async Task<Result<List<MimeMessage>>> ReadAllAsync(string folderName = EmailConstants.Inbox)
     {
         try
         {
+            await _client.ConnectAsync(_emailSettings.Hostname, _emailSettings.ImapPortNumber, _emailSettings.UseSsl);
+            await _client.AuthenticateAsync(_emailSettings.UserName, _emailSettings.Password);
+
             Result<string> connectionResult = IsConnectedAndAuthorized();
             if (connectionResult.Failed)
             {
@@ -53,7 +54,7 @@ public class ReadImapEmailService : IReadEmailService
         }
     }
 
-    public async Task<Result<string>> DeleteAsync(List<int> messageIds, string folderName = "INBOX")
+    public async Task<Result<string>> DeleteAsync(List<int> messageIds, string folderName = EmailConstants.Inbox)
     {
         try
         {
@@ -97,7 +98,7 @@ public class ReadImapEmailService : IReadEmailService
         return Result<string>.Success(null);
     }
 
-    public async Task<Result<string>> MarkAsReadAsync(List<int> messageIds, string folderName = "INBOX")
+    public async Task<Result<string>> MarkAsReadAsync(List<int> messageIds, string folderName = EmailConstants.Inbox)
     {
         try
         {

@@ -23,10 +23,7 @@ public class SendEmailService : ISendEmailService
     {
         _emailSettings = emailSettings.Value;
         _logger = logger;
-
         _client = smtpClient;
-        _client.Connect(_emailSettings.Hostname, _emailSettings.PortNumber, _emailSettings.UseSsl);
-        _client.Authenticate(_emailSettings.UserName, _emailSettings.Password);
     }
 
     public async Task<Result<string>> ExecuteAsync(List<string> toEmails, string subject, string body)
@@ -45,13 +42,50 @@ public class SendEmailService : ISendEmailService
     {
         try
         {
+            Result<string> result = Result<string>.Create();
+
+            if (string.IsNullOrWhiteSpace(_emailSettings?.Hostname) ||
+                string.IsNullOrWhiteSpace(_emailSettings?.UserName) ||
+                string.IsNullOrWhiteSpace(_emailSettings?.Password))
+            {
+                result.AddError("Email settings are not properly configured.");
+                return result;
+            }
+
+            await _client.ConnectAsync(_emailSettings.Hostname, _emailSettings.SmtpPortNumber, _emailSettings.UseSsl);
+            await _client.AuthenticateAsync(_emailSettings.UserName, _emailSettings.Password);
+
+            if (toEmails.Count == 0 && ccEmails.Count == 0 && bccEmails.Count == 0)
+            {
+                result.AddError("At least one recepient email address needs to be provided.");
+            }
+
+            if (string.IsNullOrWhiteSpace(subject))
+            {
+                result.AddError("Subject is required.");
+            }
+
+            if (result.Failed)
+            {
+                return result;
+            }
+
             var message = new MimeMessage();
 
-            message.To.AddRange(toEmails.Select(e => new MailboxAddress(null, e)));
+            if (toEmails.Count > 0)
+            {
+                message.To.AddRange(toEmails.Select(e => new MailboxAddress(null, e)));
+            }
 
-            message.To.AddRange(ccEmails.Select(e => new MailboxAddress(null, e)));
+            if (ccEmails.Count > 0)
+            {
+                message.Cc.AddRange(ccEmails.Select(e => new MailboxAddress(null, e)));
+            }
 
-            message.To.AddRange(bccEmails.Select(e => new MailboxAddress(null, e)));
+            if (bccEmails.Count > 0)
+            {
+                message.Bcc.AddRange(bccEmails.Select(e => new MailboxAddress(null, e)));
+            }
 
             message.Subject = subject;
             message.Body = new TextPart("plain")
@@ -59,17 +93,21 @@ public class SendEmailService : ISendEmailService
                 Text = body
             };
 
-            // _client.Send(message);
-            // _client.Send()
-
             ISendRequest request = new SendRequest(message);
-            _client.Send(request);
-            _client.Disconnect(true);
 
-            return Result<string>.Success(null);
+            var sendResult = await _client.SendAsync(request);
+            if (sendResult.RejectedRecipients.Count > 0)
+            {
+                result.AddError(sendResult.ResponseText);
+            }
+
+            await _client.DisconnectAsync(true);
+
+            return result;
         }
         catch (Exception ex)
         {
+            await _client?.DisconnectAsync(true);
             _logger.LogError(ex, ex.Message);
             return Result<string>.Failure(ex.Message);
         }
