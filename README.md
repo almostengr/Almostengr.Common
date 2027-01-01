@@ -8,4 +8,4 @@ These include, but are not limited to, methods and classes to make changes to en
 repository methods, and generic service classes.
 
 More information about the project, including how to use the library, is contained in the 
-Almostengr.Common/README.md file.
+README.md file for the each project.

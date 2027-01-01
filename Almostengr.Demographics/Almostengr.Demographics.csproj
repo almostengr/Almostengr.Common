@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Almostengr.Common\Almostengr.Common.csproj" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
   <PropertyGroup>

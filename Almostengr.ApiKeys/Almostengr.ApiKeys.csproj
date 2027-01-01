@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Almostengr.Common\Almostengr.Common.csproj" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
 </ItemGroup>
 
 
