@@ -15,6 +15,7 @@ on:
           - Almostengr.EmailNotifications
           - Almostengr.Geographies
           - Almostengr.Math
+          - Almostengr.WebMvc
 
 jobs:
   release:
@@ -45,13 +46,14 @@ jobs:
         # NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
       run: |
         case "$PACKAGE" in
-          Almostengr.ApiKeys)            PROJECT="Almostengr.ApiKeys/Almostengr.ApiKeys.csproj" ;;
-          Almostengr.Common)             PROJECT="Almostengr.Common/Almostengr.Common.csproj" ;;
-          Almostengr.DateTimes)          PROJECT="Almostengr.DateTimes/Almostengr.DateTimes.csproj" ;;
-          Almostengr.Demographics)       PROJECT="Almostengr.Demographics/Almostengr.Demographics.csproj" ;;
-          Almostengr.EmailNotifications) PROJECT="Almostengr.EmailNotifications/Almostengr.EmailNotifications.csproj" ;;
-          Almostengr.Geographies)        PROJECT="Almostengr.Geographies/Almostengr.Geographies.csproj" ;;
-          Almostengr.Math)               PROJECT="Almostengr.Math/Almostengr.Math.csproj" ;;
+          Almostengr.ApiKeys)             PROJECT="Almostengr.ApiKeys/Almostengr.ApiKeys.csproj" ;;
+          Almostengr.Common)              PROJECT="Almostengr.Common/Almostengr.Common.csproj" ;;
+          Almostengr.DateTimes)           PROJECT="Almostengr.DateTimes/Almostengr.DateTimes.csproj" ;;
+          Almostengr.Demographics)        PROJECT="Almostengr.Demographics/Almostengr.Demographics.csproj" ;;
+          Almostengr.EmailNotifications)  PROJECT="Almostengr.EmailNotifications/Almostengr.EmailNotifications.csproj" ;;
+          Almostengr.Geographies)         PROJECT="Almostengr.Geographies/Almostengr.Geographies.csproj" ;;
+          Almostengr.Math)                PROJECT="Almostengr.Math/Almostengr.Math.csproj" ;;
+          Almostengr.WebMvc)              PROJECT="Almostengr.WebMvc/Almostengr.WebMvc.csproj" ;;
           *) echo "Unknown package: $PACKAGE"; exit 1 ;;
         esac
 
@@ -67,7 +69,7 @@ jobs:
     - name: Generate package version
       id: version
       run: |
-        VERSION="10.$(date -u +'%y.%m').${{ github.run_number }}"
+        VERSION="11.$(date -u +'%y.%m').${{ github.run_number }}"
         echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
     # Push the package

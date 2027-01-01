@@ -1,6 +1,7 @@
 using Almostengr.Common.DomainServices.Results;
 using Almostengr.EmailNotifications.DomainServices.Interfaces;
 using Almostengr.EmailNotifications.Shared;
+using MailKit;
 using MailKit.Net.Smtp;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -58,7 +59,11 @@ public class SendEmailService : ISendEmailService
                 Text = body
             };
 
-            _client.Send(message);
+            // _client.Send(message);
+            // _client.Send()
+
+            ISendRequest request = new SendRequest(message);
+            _client.Send(request);
             _client.Disconnect(true);
 
             return Result<string>.Success(null);
