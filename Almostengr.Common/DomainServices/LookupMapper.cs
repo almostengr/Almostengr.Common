@@ -5,7 +5,7 @@ using Almostengr.Common.DomainServices.Resources;
 namespace Almostengr.Common.DomainServices;
 
 public abstract class LookupMapper<TEntity> : ILookupMapper<TEntity, LookupResource>
-    where TEntity : LookupEntity<TEntity>
+    where TEntity : LookupEntity<TEntity>, new()
 {
     public LookupResource ToResource(TEntity entity)
     {

@@ -1,4 +1,4 @@
-using Almostengr.Math.Shared;
+using Almostengr.Math;
 
 namespace Almostengr.MathUnitTests;
 

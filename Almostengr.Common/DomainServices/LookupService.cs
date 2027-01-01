@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Almostengr.Common.DomainServices;
 
 public class LookupService<TEntity, TResource> : QueryService<TEntity, TResource>, ILookupService<TEntity, TResource>
-    where TEntity : LookupEntity<TEntity>
+    where TEntity : LookupEntity<TEntity>, new()
     where TResource : LookupResource
 {
     public LookupService(

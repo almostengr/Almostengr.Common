@@ -1,18 +1,7 @@
 using Almostengr.Common.Domain;
-using Almostengr.Common.DomainServices.Results;
 
 namespace Almostengr.Geographies.Domain;
 
 public class Country : LookupEntity<Country>
 {
-    private Country(Guid publicId, Guid createdBy) : base(publicId, createdBy)
-    {
-    }
-
-    public override Result<Country> Create(
-        Guid publicId, string shortDescription, bool isActive, Guid createdBy, int sortOrder = 1, string fullDescription = null)
-    {
-        Country country = new(publicId, createdBy);
-        return country.Update(shortDescription, isActive, createdBy, sortOrder, fullDescription);
-    }
 }

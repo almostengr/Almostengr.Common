@@ -1,18 +1,7 @@
 using Almostengr.Common.Domain;
-using Almostengr.Common.DomainServices.Results;
 
 namespace Almostengr.Geographies.Domain;
 
 public class StateProvince : LookupEntity<StateProvince>
 {
-    private StateProvince(Guid publicId, Guid createdBy) : base(publicId, createdBy)
-    {
-    }
-
-    public override Result<StateProvince> Create(
-        Guid publicId, string shortDescription, bool isActive, Guid createdBy, int sortOrder = 1, string fullDescription = null)
-    {
-        StateProvince stateProvince = new(publicId, createdBy);
-        return stateProvince.Update(shortDescription, true, createdBy, sortOrder, fullDescription);
-    }
 }

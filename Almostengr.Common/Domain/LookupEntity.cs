@@ -4,18 +4,8 @@ using Almostengr.Common.Shared;
 
 namespace Almostengr.Common.Domain;
 
-public abstract class LookupEntity<T> : Entity where T : LookupEntity<T>
+public class LookupEntity<T> : Entity where T : LookupEntity<T>, new()
 {
-    protected LookupEntity(
-        Guid publicId, string shortDescription, bool isActive, Guid createdBy, int sortOrder, string fullDescription
-        ) : base(publicId, createdBy)
-    {
-        ShortDescription = shortDescription;
-        FullDescription = fullDescription;
-        SortOrder = sortOrder;
-        IsActive = isActive;
-    }
-
     protected LookupEntity() : base() { }
 
     protected LookupEntity(Guid publicId, Guid createdBy) : base(publicId, createdBy)
@@ -31,12 +21,21 @@ public abstract class LookupEntity<T> : Entity where T : LookupEntity<T>
     public bool IsActive { get; protected set; }
     public int SortOrder { get; protected set; } = 1;
 
-    public abstract Result<T> Create(
-        Guid publicId, string shortDescription, bool isActive, Guid createdBy, int sortOrder = 1, string fullDescription = null);
+    public static Result<T> Create(
+        Guid publicId, string shortDescription, bool isActive, Guid createdBy, int sortOrder = 1, string fullDescription = null)
+    {
+        LookupEntity<T> entity = new(publicId, createdBy);
+        return entity.Update(shortDescription, isActive, createdBy, sortOrder, fullDescription);
+    }
 
-    public Result<T> Update(
+    public virtual Result<T> Update(
         string shortDescription, bool isActive, Guid modifiedBy, int sortOrder = 1, string fullDescription = null)
     {
+        if (string.IsNullOrWhiteSpace(shortDescription))
+        {
+            return Result<T>.Failure("Short description is required.");
+        }
+
         ShortDescription = shortDescription;
         IsActive = isActive;
         SortOrder = sortOrder;
