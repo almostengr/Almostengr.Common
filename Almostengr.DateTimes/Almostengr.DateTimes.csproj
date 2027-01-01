@@ -1,9 +1,21 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
+    <PackageId>Almostengr.DateTimes</PackageId>
+    <Company>Robinson Handy and Technology Services LLC</Company>
+    <Copyright>Copyright © $([System.DateTime]::UtcNow.ToString(yyyy)) Robinson Handy and Technology Services</Copyright>
+    <Product>Almostengr Date Time Library</Product>
+    <Authors>Kenny Robinson</Authors>
+    <Description>Common generic classes and methods used for date time operations.</Description>
+    <AssemblyName>Almostengr.DateTimes</AssemblyName>
+    <RootNamespace>Almostengr.DateTimes</RootNamespace>
+    <Version>10.$([System.DateTime]::UtcNow.ToString(yy.MMdd.HHmm))</Version>
+    <RepositoryUrl>https://github.com/almostengr/almostengr.common.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/almostengr/almostengr.common</PackageProjectUrl>
   </PropertyGroup>
 
 </Project>

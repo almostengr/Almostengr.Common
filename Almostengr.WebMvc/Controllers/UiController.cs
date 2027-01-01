@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace Almostengr.Common.Controllers;
+namespace Almostengr.WebMvc.Controllers;
 
 public abstract class UiController : Controller
 {
@@ -10,6 +10,11 @@ public abstract class UiController : Controller
         {
             ModelState.AddModelError(string.Empty, error);
         }
+    }
+
+    protected void AddErrorToModelState(string error)
+    {
+        ModelState.AddModelError(string.Empty, error);
     }
 
     protected IActionResult NotFoundView()

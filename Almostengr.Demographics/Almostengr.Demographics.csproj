@@ -5,9 +5,21 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
+    <PackageId>Almostengr.Demographics</PackageId>
+    <Company>Robinson Handy and Technology Services LLC</Company>
+    <Copyright>Copyright © $([System.DateTime]::UtcNow.ToString(yyyy)) Robinson Handy and Technology Services</Copyright>
+    <Product>Almostengr Demographics Library</Product>
+    <Authors>Kenny Robinson</Authors>
+    <Description>Operations for human Demographics.</Description>
+    <AssemblyName>Almostengr.Demographics</AssemblyName>
+    <RootNamespace>Almostengr.Demographics</RootNamespace>
+    <Version>10.$([System.DateTime]::UtcNow.ToString(yy.MMdd.HHmm))</Version>
+    <RepositoryUrl>https://github.com/almostengr/almostengr.common.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/almostengr/almostengr.common</PackageProjectUrl>
   </PropertyGroup>
 
 </Project>

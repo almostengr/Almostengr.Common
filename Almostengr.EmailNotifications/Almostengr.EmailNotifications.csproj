@@ -5,9 +5,20 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
+    <PackageId>Almostengr.EmailNotifications</PackageId>
+    <Company>Robinson Handy and Technology Services LLC</Company>
+    <Copyright>Copyright © $([System.DateTime]::UtcNow.ToString(yyyy)) Robinson Handy and Technology Services</Copyright>
+    <Product>Almostengr Email Notifications Library</Product>
+    <Authors>Kenny Robinson</Authors>
+    <Description>Helper methods and services for sending and receiving emails.</Description>
+    <AssemblyName>Almostengr.EmailNotifications</AssemblyName>
+    <RootNamespace>Almostengr.EmailNotifications</RootNamespace>
+    <RepositoryUrl>https://github.com/almostengr/almostengr.common.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/almostengr/almostengr.common</PackageProjectUrl>
   </PropertyGroup>
 
 </Project>

@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Almostengr.Common.DomainServices;
 
-public class LookupService<TEntity, TResource> : QueryService<TEntity, TResource>, ILookupService<TEntity, TResource>
+public class QueryLookupService<TEntity, TResource> : QueryService<TEntity, TResource>, IQueryLookupService<TEntity, TResource>
     where TEntity : LookupEntity<TEntity>, new()
     where TResource : LookupResource
 {
-    public LookupService(
+    public QueryLookupService(
         DbContext dbContext, IMapper<TEntity, TResource> mapper) : base(dbContext, mapper)
     {
     }
@@ -25,7 +25,9 @@ public class LookupService<TEntity, TResource> : QueryService<TEntity, TResource
 
         query = sortDescending ? query.OrderByDescending(t => t.ShortDescription) : query.OrderBy(t => t.ShortDescription);
 
-        var entities = await query.ToListAsync();
-        return entities.Select(_mapper.ToResource).ToList();
+        var resources = await query
+            .Select(i => _mapper.ToResource(i))
+            .ToListAsync();
+        return resources;
     }
 }

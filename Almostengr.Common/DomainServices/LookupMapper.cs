@@ -24,6 +24,7 @@ public abstract class LookupMapper<TEntity> : ILookupMapper<TEntity, LookupResou
             CreatedDate = entity.CreatedDate,
             ModifiedBy = entity.ModifiedBy,
             ModifiedDate = entity.ModifiedDate,
+            SortOrder = entity.SortOrder,
         };
     }
 

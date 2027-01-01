@@ -2,7 +2,6 @@ using System.ComponentModel;
 using System.Reflection;
 using Almostengr.Common.DomainServices;
 using Almostengr.Common.DomainServices.Interfaces;
-using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
@@ -16,18 +15,13 @@ public static class CommonExtensions
         services.AddTransient(typeof(IQueryService<,>), typeof(QueryService<,>));
     }
 
-    public static void AddMvcServices(this IServiceCollection services)
-    {
-        services.Configure<RouteOptions>(options =>
-        {
-            options.LowercaseUrls = true;
-        });
-    }
-
     public static void AddCommonLookupServices(this IServiceCollection services)
     {
+        services.AddTransient(typeof(IAddLookupService<,>), typeof(AddLookupService<,>));
         services.AddTransient(typeof(ILookupMapper<,>), typeof(LookupMapper<>));
-        services.AddTransient(typeof(ILookupService<,>), typeof(LookupService<,>));
+        services.AddTransient(typeof(IQueryLookupService<,>), typeof(QueryLookupService<,>));
+        services.AddTransient(typeof(IUpdateLookupService<,>), typeof(UpdateLookupService<,>));
+        services.AddTransient(typeof(IDeleteLookupService<,>), typeof(DeleteLookupService<,>));
     }
 
     public static string ToDescription(this Enum enumValue)

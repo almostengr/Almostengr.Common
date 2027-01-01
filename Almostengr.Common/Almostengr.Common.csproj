@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <PackageId>Almostengr.Common</PackageId>
@@ -12,19 +12,17 @@
     <Description>Common generic classes and methods used for building MVC and Web API applications.</Description>
     <AssemblyName>Almostengr.Common</AssemblyName>
     <RootNamespace>Almostengr.Common</RootNamespace>
-    <Version>10.$([System.DateTime]::UtcNow.ToString(yyyy.MMdd.HHmm))</Version>
+    <Version>10.$([System.DateTime]::UtcNow.ToString(yy.MMdd.HHmm))</Version>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/almostengr/almostengr.common.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/almostengr/almostengr.common</PackageProjectUrl>
+    <PackageLicenseExpression>GNU</PackageLicenseExpression>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MailKit" Version="4.17.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.11" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.10" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.10" />
+    <PackageReference Include="MailKit" Version="5.2.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
     <None Include="README.md" Pack="true" PackagePath="\" />
-    <PackageReference Include="Square" Version="45.0.1" />
   </ItemGroup>
 </Project>

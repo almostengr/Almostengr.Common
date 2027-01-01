@@ -15,7 +15,7 @@ public class QueryApiKeyService : ApiKeyService, IQueryApiKeyService
         _dbSet = dbContext.Set<ApiKey>();
     }
 
-    public async Task<bool> Exists(string apiKey)
+    public async Task<bool> ExistsAsync(string apiKey)
     {
         var exists = await _dbSet.AnyAsync(a => a.KeyHash == ToApiKeyHash(apiKey));
         return exists;
@@ -27,7 +27,6 @@ public class QueryApiKeyService : ApiKeyService, IQueryApiKeyService
             .Where(a => a.KeyHash == ToApiKeyHash(apiKey))
             .Select(a => a.ApplicationUserId)
             .SingleOrDefaultAsync();
-
         return userId;
     }
 }

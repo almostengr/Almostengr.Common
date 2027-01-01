@@ -5,9 +5,22 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
+    <PackageId>Almostengr.Geographies</PackageId>
+    <Company>Robinson Handy and Technology Services LLC</Company>
+    <Copyright>Copyright © $([System.DateTime]::UtcNow.ToString(yyyy)) Robinson Handy and Technology Services</Copyright>
+    <Product>Almostengr Geographies Library</Product>
+    <Authors>Kenny Robinson</Authors>
+    <Description>Operations for countries and states and other geographies.</Description>
+    <AssemblyName>Almostengr.Geographies</AssemblyName>
+    <RootNamespace>Almostengr.Geographies</RootNamespace>
+    <Version>10.$([System.DateTime]::UtcNow.ToString(yy.MMdd.HHmm))</Version>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/almostengr/almostengr.common.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/almostengr/almostengr.common</PackageProjectUrl>
   </PropertyGroup>
 
 </Project>

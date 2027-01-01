@@ -20,7 +20,7 @@ public class QueryService<TEntity, TResource> : IQueryService<TEntity, TResource
         _dbSet = dbContext.Set<TEntity>();
     }
 
-    public virtual async Task<IEnumerable<TResource>> GetListAsync(bool sortDescending = false)
+    public virtual async Task<List<TResource>> GetListAsync(bool sortDescending = false)
     {
         IEnumerable<TEntity> entities = await GetEntityListAsync(sortDescending);
         return entities.Select(_mapper.ToResource).ToList();
@@ -38,7 +38,7 @@ public class QueryService<TEntity, TResource> : IQueryService<TEntity, TResource
         return _mapper.ToResource(entity);
     }
 
-    public virtual async Task<IEnumerable<TEntity>> GetEntityListAsync(bool sortDescending = false)
+    public virtual async Task<List<TEntity>> GetEntityListAsync(bool sortDescending = false)
     {
         var query = _dbSet.AsQueryable();
 

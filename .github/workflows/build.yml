@@ -16,7 +16,7 @@ jobs:
     - name: Setup .NET SDK
       uses: actions/setup-dotnet@main
       with:
-        dotnet-version: 10.x
+        dotnet-version: 11.x
         
     - name: Build
       run: dotnet build -c Release

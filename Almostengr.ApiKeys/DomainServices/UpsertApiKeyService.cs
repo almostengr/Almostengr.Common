@@ -13,14 +13,17 @@ public sealed class UpsertApiKeyService : ApiKeyService, IUpsertApiKeyService
     private readonly DbContext _dbContext;
     private readonly DbSet<ApiKey> _dbSet;
     private readonly ILogger<UpsertApiKeyService> _logger;
+    private readonly IQueryApiKeyService _queryService;
 
     public UpsertApiKeyService(
         DbContext dbContext,
+        IQueryApiKeyService queryService,
         ILogger<UpsertApiKeyService> logger)
     {
         _dbContext = dbContext;
         _dbSet = dbContext.Set<ApiKey>();
         _logger = logger;
+        _queryService = queryService;
     }
 
     public async Task<Result<ApiKeyResource>> ExecuteAsync(ApiKeyResource resource, bool commitTransaction = true)
@@ -33,9 +36,15 @@ public sealed class UpsertApiKeyService : ApiKeyService, IUpsertApiKeyService
             if (entity != null)
             {
                 _dbSet.Remove(entity);
+                _logger.LogInformation("Removed API key for user {UserId}", resource.UserId);
             }
 
             var newResource = GenerateApiKey();
+
+            while (await _queryService.ExistsAsync(newResource.PlainTextKey))
+            {
+                newResource = GenerateApiKey();
+            }
 
             var result = ApiKey.Create(resource.UserId, newResource.HashedKey, resource.ModifiedBy);
             if (result.Failed)
@@ -44,10 +53,12 @@ public sealed class UpsertApiKeyService : ApiKeyService, IUpsertApiKeyService
             }
 
             await _dbSet.AddAsync(result.Value);
+            _logger.LogInformation("Created API key for user {UserId}", resource.UserId);
 
             if (commitTransaction)
             {
                 await _dbContext.SaveChangesAsync();
+                _logger.LogInformation("API keys committed succesfully.");
             }
 
             resource.PlainTextKey = newResource.PlainTextKey;
