@@ -42,25 +42,6 @@ public class Person : Entity
 }
 ```
 
-## Example Repository Layer Implementation
-
-```cs
-public sealed class PersonRepository<Person> : QueryRepository<Person>, IQueryRepository<Person>
-{
-    public PersonRepository(ApplicationDbContext dbContext) : base(dbContext)
-    {}
-
-    public async Task<Person> GetByFirstNameAsync(string firstName)
-    {
-        return await _dbSet
-            .Where(p => p.FirstName == firstName)
-            .SingleOrDefaultAsync();
-    }
-
-    // additional service methods here
-}
-```
-
 ## Example Service Layer Implementation
 
 ```cs

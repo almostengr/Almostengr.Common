@@ -1,30 +1,69 @@
 name: Create Release
 
 on:
-  push:
-    branches:
-      - main
-    
+  workflow_dispatch:    
+    inputs:
+      package:
+        description: Package to publish
+        required: true
+        type: choice
+        options:
+          - Almostengr.ApiKeys
+          - Almostengr.Common
+          - Almostengr.DateTimes
+          - Almostengr.Demographics
+          - Almostengr.EmailNotifications
+          - Almostengr.Geographies
+          - Almostengr.Math
+
 jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      id-token: write
+
     steps:
     - name: Checkout
       uses: actions/checkout@main
-      
+
     - name: Setup .NET SDK
       uses: actions/setup-dotnet@main
       with:
         dotnet-version: 10.x
-        
+
     - name: Build
       run: dotnet build -c Release
-    # - name: Test
-    #   run: dotnet test -c Release --no-build
-    
-    - name: Pack nuget
-      run: dotnet pack -c Release --no-build --output .
-      
-    - name: Push to NuGet
-      run: dotnet nuget push "*.nupkg" --api-key ${{secrets.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
+
+    - name: Test
+      run: dotnet test -c Release --no-build
+
+    - name: Pack and publish selected package
+      shell: bash
+      env:
+        PACKAGE: ${{ inputs.package }}
+        NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+      run: |
+        case "$PACKAGE" in
+          Almostengr.ApiKeys)             PROJECT="Almostengr.ApiKeys/Almostengr.ApiKeys.csproj" ;;
+          Almostengr.Common)             PROJECT="Almostengr.Common/Almostengr.Common.csproj" ;;
+          Almostengr.DateTimes)           PROJECT="Almostengr.DateTimes/Almostengr.DateTimes.csproj" ;;
+          Almostengr.Demographics)       PROJECT="Almostengr.Demographics/Almostengr.Demographics.csproj" ;;
+          Almostengr.EmailNotifications) PROJECT="Almostengr.EmailNotifications/Almostengr.EmailNotifications.csproj" ;;
+          Almostengr.Geographies)        PROJECT="Almostengr.Geographies/Almostengr.Geographies.csproj" ;;
+          Almostengr.Math)               PROJECT="Almostengr.Math/Almostengr.Math.csproj" ;;
+          *) echo "Unknown package: $PACKAGE"; exit 1 ;;
+        esac
+
+        dotnet pack "$PROJECT" --configuration Release --no-build --output ./artifacts
+
+    # Get a short-lived NuGet API key
+    - name: NuGet login (OIDC → temp API key)
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: ${{ secrets.NUGET_USER }}
+
+    # Push the package
+    - name: NuGet push
+      run: dotnet nuget push "./artifacts/*.nupkg" --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
